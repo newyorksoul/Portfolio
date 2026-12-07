@@ -1,26 +1,38 @@
 ## Kristoff's Portfolio
 
-This is my software developer portfolio, highlighting my skills and projects.
+My software engineering portfolio, live at [kristoff.nyc](https://kristoff.nyc): selected work, a case study for [Partycide](https://partycide.com), and a way to get in touch.
 
-## Installation
+The palette comes from my two portraits. Light mode takes the apricot backdrop of one and dark mode the oxblood of the other, and switching themes wipes from one to the other.
+
+## Getting started
 
 1. Clone this repository.
-2. Navigate to the project directory.
-3. Run `pnpm install` to install dependencies.
-4. Run `npx next dev` to start the development server.
+2. Run `pnpm install`.
+3. Run `pnpm dev` and open http://localhost:3000.
 
-## Usage
+The contact form sends mail through [Resend](https://resend.com). Set `RESEND_API_KEY` in `.env.local` to turn it on; without it, the form tells visitors to email directly.
 
-- Visit the live site: www.kristoff.nyc
-- Explore my projects, read blog posts, and get in touch!
+## Scripts
 
-## Technologies Used
+- `pnpm dev`: development server
+- `pnpm build`: production build
+- `pnpm start`: serve the production build
+- `pnpm lint`: ESLint
 
-- React.js
-- Tailwind CSS
-- JavaScript (ES6+)
-- Next.js
+## Editing content
+
+- Projects, experience, skills and the Partycide case study live in `lib/data.ts`.
+- A project with `caseStudy: true` gets a page at `/work/[slug]`.
+- Images live in `public/images`.
+
+## Built with
+
+- Next.js 16 (App Router) and React 19
+- TypeScript
+- Tailwind CSS 4
+- Motion for animation, and Lenis for smooth scrolling
+- Resend for the contact form
 
 ## Contact
 
-Feel free to connect with me on [LinkedIn](https://linkedin.com/in/kborrel) or email me at hello@kristoff.nyc
+Connect with me on [LinkedIn](https://linkedin.com/in/kborrel) or email hello@kristoff.nyc.
