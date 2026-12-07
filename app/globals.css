@@ -1,35 +1,157 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Palette comes from the two portraits: the apricot backdrop of the light
+ * portrait and the oxblood backdrop of the dark one. Each theme's accent is
+ * the other theme's backdrop.
+ */
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --hero: #efa862;
+  --paper: #f8eadb;
+  --surface: #f1dcc7;
+  --ink: #1d0f0b;
+  --muted: #6b4b3c;
+  --line: rgb(29 15 11 / 0.14);
+  --accent: #5a1418;
+  --accent-ink: #f8eadb;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+.dark {
+  --hero: #3c1012;
+  --paper: #130909;
+  --surface: #211010;
+  --ink: #f6e7d9;
+  --muted: #b99b8d;
+  --line: rgb(246 231 217 / 0.14);
+  --accent: #efa862;
+  --accent-ink: #1d0f0b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-hero: var(--hero);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+
+  /* Partycide brand */
+  --color-crime: #0a0a0b;
+  --color-chalk: #efe9dd;
+  --color-tape: #f4c329;
+  --color-berry: #8b1449;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-tape: var(--font-bebas), Impact, "Arial Narrow", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-reverse: marquee var(--marquee-duration, 40s) linear infinite reverse;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
   }
 }
 
-html {
-  --line-color: #e5e7eb;
-  --cursor-color: #ec983d;
-}
-html.dark {
-  --line-color: rgba(255, 255, 255, 0.2);
-  --cursor-color: #fff;
-}
-.borderBlack {
-  @apply border border-black/10;
+@layer base {
+  html {
+    background: var(--paper);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Film grain over everything; static, so it costs nothing on scroll. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark .grain {
+  opacity: 0.1;
+}
+
+/* Theme switch: the new theme grows out of the toggle as a circle (see lib/theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Portrait fades into the hero backdrop instead of sitting in a box. */
+.portrait-mask {
+  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+}
+
+/* Partycide chalk outline as a mask, so it can be lit like a flashlight. */
+.chalk-shape {
+  mask: url("/images/partycide/chalk.svg") center / contain no-repeat;
+  -webkit-mask: url("/images/partycide/chalk.svg") center / contain no-repeat;
+}
+
+@keyframes scrollcue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(220%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
