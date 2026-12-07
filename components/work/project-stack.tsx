@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import type { Project } from "@/lib/types";
 import { useMediaQuery, usePrefersReducedMotion } from "@/lib/hooks";
 import PlatformLinks from "@/components/ui/platform-links";
 import { BrowserFrame, CardFrame, PhoneFrame } from "@/components/ui/frames";
+import { easeOutExpo } from "@/lib/utils";
 
 /**
  * Cards pin one after another; each one settles back and dims a little as
@@ -118,6 +119,8 @@ function ProjectVisual({ project }: { project: Project }) {
   switch (project.frame) {
     case "phone":
       return <PhoneFrame src={project.image} alt={project.imageAlt} sizes="(min-width: 768px) 18vw, 50vw" className="w-[52%] max-w-[17rem] md:h-[88%] md:w-auto md:max-w-none" />;
+    case "phones":
+      return <PhoneCascade screens={[project.image, ...(project.screens ?? [])]} label={project.imageAlt} />;
     case "browser": {
       const web = project.links.find((l) => l.kind === "web");
       return (
@@ -135,4 +138,50 @@ function ProjectVisual({ project }: { project: Project }) {
     default:
       return <Image src={project.image} alt={project.imageAlt} sizes={sizes} className="h-auto w-2/3" />;
   }
+}
+
+/** Matches PhoneFrame's aspect ratio. */
+const PHONE_ASPECT = 720 / 1564;
+
+/**
+ * Screens stepped left to right and down, each overlapping the one before,
+ * so the set reads as a flow. They rise in one after another when the card
+ * arrives.
+ */
+function PhoneCascade({ screens, label }: { screens: StaticImageData[]; label: string }) {
+  const width = 0.345; // each phone, as a share of the cascade’s width; neighbors overlap only at the bezel
+  const stepX = screens.length > 1 ? (1 - width) / (screens.length - 1) : 0;
+  const stepY = 0.06; // vertical step, as a share of the cascade's width
+  const heightRatio = width / PHONE_ASPECT + stepY * (screens.length - 1);
+
+  return (
+    <motion.div
+      role="img"
+      aria-label={label}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.35 }}
+      className="relative w-full max-w-[42rem] md:h-[88%] md:w-auto md:max-w-full"
+      style={{ aspectRatio: `1 / ${heightRatio}` }}
+    >
+      {screens.map((src, i) => (
+        <motion.div
+          key={src.src}
+          variants={{
+            hidden: { opacity: 0, y: 48 },
+            shown: { opacity: 1, y: 0, transition: { duration: 1, delay: 0.1 + i * 0.12, ease: easeOutExpo } },
+          }}
+          className="absolute"
+          style={{
+            width: `${width * 100}%`,
+            left: `${i * stepX * 100}%`,
+            top: `${((i * stepY) / heightRatio) * 100}%`,
+            zIndex: i,
+          }}
+        >
+          <PhoneFrame src={src} alt="" sizes="(min-width: 768px) 15vw, 34vw" />
+        </motion.div>
+      ))}
+    </motion.div>
+  );
 }

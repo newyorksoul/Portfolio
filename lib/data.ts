@@ -1,6 +1,9 @@
 import type { Experience, Project } from "./types";
 import partycideIcon from "@/public/images/partycide/icon.webp";
-import pocketwatchImage from "@/public/images/pocketwatch.webp";
+import clockedImage from "@/public/images/clocked.webp";
+import pocketwatchHome from "@/public/images/pocketwatch/home.webp";
+import pocketwatchResults from "@/public/images/pocketwatch/results.webp";
+import pocketwatchRecord from "@/public/images/pocketwatch/record.webp";
 import teamOrangeImage from "@/public/images/teamOrange.webp";
 import feteImage from "@/public/images/feteapp.webp";
 
@@ -50,6 +53,22 @@ export const projects: Project[] = [
     caseStudy: true,
   },
   {
+    slug: "clocked",
+    title: "Clocked",
+    year: "2026",
+    role: "Mobile engineer",
+    tagline: "Clock in anywhere. Even with no signal.",
+    description:
+      "An internal time clock for the staff of a fitness and wellness company. Employees join by invite, and each clock-in is stamped with their location. With no signal, punches wait on the device and sync once it’s back online. Managers see who’s on the clock on a live map.",
+    tags: ["React Native", "Expo", "TypeScript", "Firebase", "NativeWind"],
+    image: clockedImage,
+    imageAlt:
+      "Clocked illustration: “Clocked in, 8:59 AM” framed by viewfinder corner brackets, with chips for location stamps, offline mode, invites and the admin map",
+    frame: "card",
+    palette: { bg: "#dcefed", fg: "#0e1b1d", muted: "#3d5457", accent: "#0a6670" },
+    links: [],
+  },
+  {
     slug: "pocketwatch",
     title: "PocketWatch",
     year: "2023",
@@ -58,10 +77,12 @@ export const projects: Project[] = [
     description:
       "PocketWatch makes public employee salaries easy to look up. I built the mobile app with React Native and Firebase, with real-time data and fast search filters. It’s live on both app stores and used by over 500 people a month.",
     tags: ["React Native", "React", "Next.js", "Tailwind", "Firebase"],
-    image: pocketwatchImage,
-    imageAlt: "PocketWatch app screen showing a salary breakdown",
-    frame: "card",
-    palette: { bg: "#1b1b1d", fg: "#f2f0ea", muted: "#a8a59d", accent: "#9fe0b4" },
+    image: pocketwatchHome,
+    screens: [pocketwatchResults, pocketwatchRecord],
+    imageAlt:
+      "Three PocketWatch screens: the search home, a list of salary records for Eric Adams, and the mayor’s full 2025 pay breakdown",
+    frame: "phones",
+    palette: { bg: "#1b1b1d", fg: "#f2f0ea", muted: "#a8a59d", accent: "#42ffff" },
     links: [
       {
         kind: "appStore",
@@ -70,8 +91,9 @@ export const projects: Project[] = [
       {
         kind: "googlePlay",
         status: "live",
-        href: "https://play.google.com/store/apps/details?id=com.xiii.pocketwatch",
+        href: "https://play.google.com/store/apps/details?id=com.newyorksoul.pocketwatch",
       },
+      { kind: "web", label: "pocketwatch.ing", href: "https://pocketwatch.ing" },
     ],
   },
   {

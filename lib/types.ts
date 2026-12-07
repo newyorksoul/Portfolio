@@ -8,7 +8,8 @@ export type PlatformLink =
   | { kind: "appStore"; href: string }
   | { kind: "googlePlay"; href?: string; status: "live" | "soon" };
 
-export type ProjectFrame = "phone" | "browser" | "card" | "none";
+/** "phones" lays `image` and then `screens` out left to right as a cascade of phones. */
+export type ProjectFrame = "phone" | "phones" | "browser" | "card" | "none";
 
 export type Project = {
   slug: string;
@@ -19,8 +20,11 @@ export type Project = {
   description: string;
   tags: string[];
   image: StaticImageData;
+  /** For "phones", describes the whole set of screens. */
   imageAlt: string;
   frame: ProjectFrame;
+  /** Extra screens after `image`, used by the "phones" frame. */
+  screens?: StaticImageData[];
   /** Card colors, independent of the site theme. */
   palette: { bg: string; fg: string; muted: string; accent: string };
   links: PlatformLink[];
