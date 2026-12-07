@@ -10,7 +10,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       aria-label="Switch between light and dark theme"
       title="Lights on / lights out"
       onClick={(e) => {
-        // Keyboard clicks report 0,0, so fall back to the button's centre.
+        // Keyboard clicks report 0,0, so fall back to the button's center.
         const rect = e.currentTarget.getBoundingClientRect();
         const fromPointer = e.clientX !== 0 || e.clientY !== 0;
         toggleTheme({

@@ -191,7 +191,7 @@ export const partycide = {
     },
     {
       title: "Pressure in real time",
-      body: "Players have to explain suspicious behaviour out loud, while the clock keeps moving.",
+      body: "Players have to explain suspicious behavior out loud, while the clock keeps moving.",
     },
     {
       title: "Roles worth playing",

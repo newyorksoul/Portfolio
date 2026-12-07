@@ -27,7 +27,7 @@ export default function Hero() {
   const reduceMotion = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 
-  // The apricot / oxblood backdrop gives way to the paper colour as you leave the hero.
+  // The apricot / oxblood backdrop gives way to the paper color as you leave the hero.
   const backdropOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
   const portraitY = useTransform(scrollYProgress, [0, 1], ["0%", reduceMotion ? "0%" : "16%"]);
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, reduceMotion ? 1 : 0.9]);
