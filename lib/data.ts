@@ -5,7 +5,9 @@ import pocketwatchHome from "@/public/images/pocketwatch/home.webp";
 import pocketwatchResults from "@/public/images/pocketwatch/results.webp";
 import pocketwatchRecord from "@/public/images/pocketwatch/record.webp";
 import teamOrangeImage from "@/public/images/teamOrange.webp";
-import feteImage from "@/public/images/feteapp.webp";
+import ingressCreate from "@/public/images/ingress/create.webp";
+import ingressExplore from "@/public/images/ingress/explore.webp";
+import ingressEvent from "@/public/images/ingress/event.webp";
 
 export const site = {
   name: "Kristoff Borrell",
@@ -112,17 +114,19 @@ export const projects: Project[] = [
     links: [{ kind: "web", label: "teamorange.app", href: "https://teamorange.app" }],
   },
   {
-    slug: "fete",
-    title: "Event Listing App",
-    year: "Passion project",
-    role: "Mobile engineer",
-    tagline: "Every fete and carnival party, in one place.",
+    slug: "ingress",
+    title: "Ingress",
+    year: "2025",
+    role: "Founder & engineer",
+    tagline: "Built for the midnight set.",
     description:
-      "An event listing platform for soca fetes and carnival parties, with search, event management and ticketing.",
-    tags: ["React Native", "Expo", "React", "TypeScript", "Firebase"],
-    image: feteImage,
-    imageAlt: "Event app screen showing a carnival event with ticket details",
-    frame: "card",
+      "A ticketing app for nightlife and carnival promoters. Promoters design an event page around their flyer and set up ticket tiers and costume sections. Fans find events and buy tickets in the app. It started in 2021 as Feteland, a soca fete listing app, and is now in early access.",
+    tags: ["React Native", "Expo", "TypeScript", "Firebase", "Stripe"],
+    image: ingressCreate,
+    screens: [ingressExplore, ingressEvent],
+    imageAlt:
+      "Three Ingress screens: the event page designer with flyer, font and color tools; the Explore feed showing a carnival event; and that event’s page with its costume sections",
+    frame: "phones",
     palette: { bg: "#2a1036", fg: "#fbeefe", muted: "#cdb0d8", accent: "#ff5fa2" },
     links: [],
   },
