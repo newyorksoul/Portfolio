@@ -20,7 +20,7 @@ export default function Work() {
           />
         </div>
         <p className="max-w-xs text-sm leading-relaxed text-muted md:text-right">
-          Products I designed and engineered, from a murder-mystery party game to tools for a labor union.
+          Products I designed and engineered, from a murder-mystery party game to ticketing for carnival promoters.
         </p>
       </div>
 

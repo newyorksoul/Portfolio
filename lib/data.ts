@@ -4,10 +4,7 @@ import clockedImage from "@/public/images/clocked.webp";
 import pocketwatchHome from "@/public/images/pocketwatch/home.webp";
 import pocketwatchResults from "@/public/images/pocketwatch/results.webp";
 import pocketwatchRecord from "@/public/images/pocketwatch/record.webp";
-import teamOrangeImage from "@/public/images/teamOrange.webp";
-import ingressCreate from "@/public/images/ingress/create.webp";
-import ingressExplore from "@/public/images/ingress/explore.webp";
-import ingressEvent from "@/public/images/ingress/event.webp";
+import ingressImage from "@/public/images/ingress.webp";
 
 export const site = {
   name: "Kristoff Borrell",
@@ -99,34 +96,18 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "teamorange",
-    title: "TeamORANGE",
-    year: "2025",
-    role: "Full-stack engineer",
-    tagline: "Organizing tools for NYC’s lifeguard union.",
-    description:
-      "A petition platform for organizing members of New York City’s lifeguard union. Members create, sign and share petitions from any device. Built with Next.js and Firebase, with a focus on clear design and fast pages.",
-    tags: ["React", "Next.js", "TypeScript", "Tailwind", "Firebase"],
-    image: teamOrangeImage,
-    imageAlt: "TeamORANGE petitions page with a signed meeting petition",
-    frame: "browser",
-    palette: { bg: "#f6c56b", fg: "#2b1405", muted: "#6b3d12", accent: "#9c3407" },
-    links: [{ kind: "web", label: "teamorange.app", href: "https://teamorange.app" }],
-  },
-  {
     slug: "ingress",
     title: "Ingress",
     year: "2025",
     role: "Founder & engineer",
     tagline: "Built for the midnight set.",
     description:
-      "A ticketing app for nightlife and carnival promoters. Promoters design an event page around their flyer and set up ticket tiers and costume sections. Fans find events and buy tickets in the app. It started in 2021 as Feteland, a soca fete listing app, and is now in early access.",
+      "A ticketing app for carnival and nightlife promoters. Mas bands sell costumes by section, and promoters run ticket tiers with Stripe checkout. Fans find fetes and keep their tickets in the app. It started in 2021 as Feteland, a soca fete listing app, and is now in early access while the UI is redesigned.",
     tags: ["React Native", "Expo", "TypeScript", "Firebase", "Stripe"],
-    image: ingressCreate,
-    screens: [ingressExplore, ingressEvent],
+    image: ingressImage,
     imageAlt:
-      "Three Ingress screens: the event page designer with flyer, font and color tools; the Explore feed showing a carnival event; and that event’s page with its costume sections",
-    frame: "phones",
+      "Ingress illustration: a tilted ticket reading “Admit one, Frontline, J’ouvert 4:00 AM,” section Sunrise, tier Early bird, with a torn-off stub listing costume sections, ticket tiers, Stripe checkout and since 2021",
+    frame: "card",
     palette: { bg: "#2a1036", fg: "#fbeefe", muted: "#cdb0d8", accent: "#ff5fa2" },
     links: [],
   },
